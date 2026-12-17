@@ -1,78 +1,78 @@
-# 模块拆分回归记录
+# Module-Split Regression Record
 
-日期：2026-11-10。以已恢复、未改动玩法的本地版本为重构前基线；原始发布文件仍保存在 `archive/original.html`。
+Date: 2026-11-10. The restored local version with gameplay unchanged is used as the pre-refactor baseline; the original published file remains at `archive/original.html`.
 
-## 变更
+## Changes
 
-- 将原来 72,964 行的单一 `src/game.js` 拆为 66 个 ES 模块；启动入口现为 6 行。
-- 原版 Three.js r180 独立到 `src/vendor/three-r180.js`，导出标准类型名；保留其许可文本。
-- 渲染、程序化材质、道具/关卡/远景/地面、音频、特效、输入、玩家、武器、敌人、HUD/菜单和游戏流程分别归入对应目录。
-- 主要工厂函数、引擎导入和 context 参数改为可读名称；没有升级引擎或改动画面、着色器、物理、关卡及玩法数值。
-- 道具 builder 的原有覆盖顺序在 `world/props/register.js` 中显式保留。
-- 增加所有模块的导入/导出、循环依赖和导入绑定赋值检查，以及可选的原件结构审计。
+- Split the original 72,964-line `src/game.js` into 66 ES modules; the startup entry is now six lines.
+- Moved the original Three.js r180 implementation to `src/vendor/three-r180.js` with standard type names and retained its license text.
+- Moved rendering, procedural materials, props/levels/backdrop/ground, audio, effects, input, player, weapons, enemies, HUD/menus, and game flow into corresponding directories.
+- Renamed major factory functions, engine imports, and context parameters for readability; the engine and gameplay values, animations, shaders, physics, and levels were not changed.
+- Preserved the original prop-builder override order explicitly in `world/props/register.js`.
+- Added module import/export, cycle, and imported-binding assignment checks, plus an optional source-archive structure audit.
 
-模块和接口说明见 [DEVELOPMENT.md](DEVELOPMENT.md)。
+Module and interface documentation is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## 代码与构建检查
+## Code and Build Checks
 
-通过 `npm run check`、`npm run verify:refactor` 和 `npm run build`。
+Passed `npm run check`, `npm run verify:refactor`, and `npm run build`.
 
-结构审计将 66 个模块中的 **2,069 条原始语句**逐一对应回不可变的原始归档，确认表达式、常量、着色器/模板字符串及词法绑定保持一致。仅接受模块边界、作用域内的标识符改名，以及代码生成器为明确 else 归属添加的空作用域包装。
+The structure audit mapped **2,069 original statements** across all 66 modules back to the immutable original archive, confirming that expressions, constants, shader/template strings, and lexical bindings remain consistent. Only module boundaries, in-scope identifier renames, and empty scope wrappers added by code generation to establish explicit else ownership are accepted.
 
-所有原始语句恰好覆盖一次，无循环依赖、缺失命名导出、新增未解析引用或跨模块变量赋值。结果见 `refactor-structure.json`，对应关系见 `scripts/refactor-map.json`。
+Every original statement is covered exactly once, with no cycles, missing named exports, new unresolved references, or cross-module variable assignments. Results are in `refactor-structure.json`; mappings are in `scripts/refactor-map.json`.
 
-构建通过，Vite 处理 71 个模块（含样式和构建辅助模块），输出 JS 约 1.38 MB（gzip 约 429 KB），CSS 和本地字体保留。生产仍会出现默认的大 chunk 提示。
+The build passed. Vite processed 71 modules (including styles and build-helper modules) and produced approximately 1.38 MB of JS (429 KB gzip), while preserving CSS and local fonts. The production build continues to show the default large-chunk warning.
 
-## 固定场景比较
+## Fixed-Scene Comparison
 
-重构前后均使用 960 × 640 视口和以下参数：
+The pre-refactor and post-refactor builds both used a 960 × 640 viewport and the following parameters:
 
 ```text
 ?shot=1&q=test&seed=4207&dt=0&noaudio=1&cam=-32,1.68,6,0,1.68,6
 ```
 
-固定时间为 0，种子为 4207，镜头位于 `[-32, 1.68, 6]`，朝向 `[0, 1.68, 6]`。
+Fixed time was 0, the seed was 4207, the camera was at `[-32, 1.68, 6]`, and it looked toward `[0, 1.68, 6]`.
 
-| 项目 | 对比结果 |
+| Item | Comparison |
 | --- | --- |
-| 579 个场景节点的类型/名称/可见性/变换 | SHA-256 完全一致 |
-| 206 组几何的属性缓冲区、索引和 groups | SHA-256 完全一致 |
-| 178 组材质的类型、名称、颜色、表面参数和显式 shader 字符串 | SHA-256 完全一致 |
-| 三个目标的位置和标识 | 一致 |
-| 玩家位置、生命和镜头 | 一致 |
-| 武器 | 均为 30 发、150 备弹、伤害 26、射速 720 |
-| 引擎、状态、画质、错误 | r180 / playing / test / 空错误数组，一致 |
+| Types, names, visibility, and transforms for 579 scene nodes | SHA-256 matched exactly |
+| Attribute buffers, indices, and groups for 206 geometry objects | SHA-256 matched exactly |
+| Types, names, colors, surface parameters, and explicit shader strings for 178 materials | SHA-256 matched exactly |
+| Positions and identifiers for all three objectives | Matched |
+| Player position, health, and camera | Matched |
+| Weapon | 30 rounds, 150 reserve ammo, damage 26, and fire rate 720 in both builds |
+| Engine, state, quality, and errors | Matched: r180 / playing / test / empty error array |
 
-`refactor-baseline.json`、`refactor-after.json` 和 `refactor-comparison.json` 保存了实际采样与比较结果。基线也进行了跨帧稳定性检查。
+`refactor-baseline.json`, `refactor-after.json`, and `refactor-comparison.json` contain the actual samples and comparison results. The baseline also underwent cross-frame stability checks.
 
-重构前：
+Before refactor:
 
 ![重构前固定场景](refactor-before.jpg)
 
-重构后：
+After refactor:
 
 ![重构后固定场景](refactor-after.jpg)
 
-JPEG 截图不是逐字节相同；逐像素比较的 RGB 平均通道差值分别约为 **0.00772 / 0.00746 / 0.00953**（0–255），各通道最大差值均为 9。测量见 `refactor-image-comparison.json`。
+The JPEG screenshots are not byte-identical. Per-pixel RGB mean channel differences were approximately **0.00772 / 0.00746 / 0.00953** (0–255), and the maximum difference in each channel was 9. Measurements are in `refactor-image-comparison.json`.
 
-## 生产版本实时操作
+## Production Live Interaction
 
-在 `http://127.0.0.1:4173/` 运行实际 `dist/` 构建，无冻结时间参数。
+The actual `dist/` build was run at `http://127.0.0.1:4173/` with no frozen-time parameters.
 
-- 正常进入标题、部署、入场和 playing，字体加载完成。
-- W 移动、方向键转向、Enter 开火有效；弹匣由 30 变为 23。
-- R 进入 reloading，完成后弹匣恢复 30，备弹由 150 变为 143。
-- P 暂停、Resume 继续有效。
-- Controls 和 Settings 面板正常打开/切换/关闭，显示键鼠、触屏、手柄说明和原有设置项。
-- WebAudio AudioContext 进入 running。
-- 恢复 playing 后 `__ready === true`，`__errors` 为空；实际资源请求全部指向本地预览服务。
+- Successfully reached the title, deployed, entered the intro, and reached playing with fonts loaded.
+- W movement, arrow-key turning, and Enter firing worked; the magazine changed from 30 to 23.
+- R entered reloading; completion restored the magazine to 30 and reduced reserve ammo from 150 to 143.
+- P paused and Resume returned to gameplay.
+- Controls and Settings panels opened, switched, and closed correctly, displaying keyboard/mouse, touch, controller, and original settings.
+- The WebAudio AudioContext entered running.
+- After restoring playing, `__ready === true` and `__errors` was empty; all asset requests targeted the local preview service.
 
-采样见 `refactor-live-check.json`。测试结束后保留暂停状态，浏览器测试尺寸覆盖已恢复默认。
+Samples are in `refactor-live-check.json`. The test ended in the paused state, and browser test dimensions restored the default viewport.
 
 ![模块化构建版实际游戏](refactor-gameplay.jpg)
 
-## 范围
+## Scope
 
-本次做了结构等价审计、固定场景比较和实时键盘/UI 回归，没有重新通关全部任务，也没有新增移动设备或实体手柄验收。内嵌浏览器仍未提供鼠标捕获，转向和射击使用原版的方向键/Enter 替代操作；独立浏览器 Pointer Lock 和听觉品质未单独评估。
+This validation included a structural-equivalence audit, fixed-scene comparison, and live keyboard/UI regression. It did not complete the entire mission or add mobile-device or physical-controller acceptance coverage. The embedded browser still did not provide mouse capture, so turning and firing used the original arrow-key/Enter substitutes. Pointer Lock and subjective audio quality were not evaluated separately in a standalone browser.
 
-`verify:refactor` 用于证明这次迁移与原件一致；后续有意修改玩法时可能失败，因此不属于日常 `check`。原始归档和本次基线应作为历史证据保留。
+`verify:refactor` proves that the migration matches the original artifact; intentional gameplay changes may cause it to fail, so it is not part of the regular `check`. The original archive and this baseline should be retained as historical evidence.
