@@ -1,22 +1,22 @@
 # Saltline
 
-从 [原始 Claude Artifact](https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp) 恢复的完整可运行版本，保留原游戏画面、关卡、敌人、武器、音效、操作和菜单。
+A complete, runnable restoration of the [original Claude Artifact](https://claude.ai/artifact/BGY1SztrAYcJQHSsnHHGmp), preserving the original game visuals, levels, enemies, weapons, sounds, controls, and menus.
 
-## 在线试玩
+## Play Online
 
-**[打开 Saltline](https://realskyrin.github.io/fps3ademo-saltline/)**，点击 **DEPLOY** 开始游戏。
+**[Open Saltline](https://realskyrin.github.io/fps3ademo-saltline/)** and click **DEPLOY** to start.
 
-## 游戏截图
+## Screenshots
 
-![Saltline 港口战斗场景](docs/screenshots/saltline-harbor.png)
+![Saltline harbor battle scene](docs/screenshots/saltline-harbor.png)
 
-![Saltline 仓库内换弹动作](docs/screenshots/saltline-reload.png)
+![Saltline warehouse reload](docs/screenshots/saltline-reload.png)
 
-![Saltline 港口交火场景](docs/screenshots/saltline-combat.png)
+![Saltline harbor firefight](docs/screenshots/saltline-combat.png)
 
-## 本地开发
+## Local Development
 
-需要 Node.js 20.19+ 或 22.12+。推荐使用当前 LTS 和 Chrome/Edge 等支持 WebGL 2 的浏览器。
+Requires Node.js 20.19+ or 22.12+. A current LTS release and Chrome/Edge or another browser with WebGL 2 support are recommended.
 
 ```sh
 git clone https://github.com/realskyrin/fps3ademo-saltline.git
@@ -25,30 +25,30 @@ npm ci
 npm run dev
 ```
 
-打开 <http://127.0.0.1:5173/>，点击 **DEPLOY** 开始。修改脚本或样式后浏览器会重新加载，当前局会重置。
+Open <http://127.0.0.1:5173/> and click **DEPLOY** to start. Editing scripts or styles reloads the browser and resets the current run.
 
-依赖已经安装时，直接执行 `npm run dev`。游戏、Three.js 和全部字体均在本地，运行期间不需要 Claude、Google Fonts 或其他在线服务，也不需要 API Key。
+When dependencies are already installed, run `npm run dev` directly. The game, Three.js, and all fonts are local; it does not need Claude, Google Fonts, or any other online service or API key while running.
 
-### 场景选择
+### Scene Selection
 
-主菜单的 **DEPLOY** 上方有两张场景卡片，默认选中 **Saltline Terminal**（原任务场景）。选 **The Gallery** 会进入一个无任务、无敌人的空旷展场：38 种道具与两种敌人模型按 8 列网格排开，可以自由走动观察。
+The main menu has two scene cards above **DEPLOY**. **Saltline Terminal** (the original mission scene) is selected by default. **The Gallery** opens a task-free, enemy-free exhibition area: 38 props and two enemy models are arranged in an 8-column grid for free exploration.
 
-### 资源检视器
+### Asset Inspector
 
 ```sh
 npm run inspector
 ```
 
-打开 <http://127.0.0.1:5174/>。独立的资源查看页面：中央实时渲染选中的模型，鼠标拖拽环绕、滚轮缩放（俯仰角限制在地面以上）。右侧面板顶部有 **Browse / Code / Guide** 三个标签页：
+Open <http://127.0.0.1:5174/>. The standalone asset inspector renders the selected model in the center with drag-to-orbit and wheel zoom controls (pitch is limited to above ground). The right panel has **Browse / Code / Guide** tabs:
 
-- **Browse**：全部 94 个资源，带实时渲染的缩略图（不使用图片文件），可用分类标签或搜索过滤；下方的动作按钮可触发角色动画、武器开火换弹，或试听音效。
-- **Code**：显示该资源真实的源码内容（带行号与语法高亮），由 Vite 的 `?raw` 静态导入读取。
-- **Guide**：给 Agent 用的开发文档，说明如何新增道具、角色骨骼、武器和音效。
+- **Browse**: All 94 assets with live-rendered thumbnails (no image files), filterable by category or search. Action buttons below trigger character animations, weapon firing/reloading, or sound previews.
+- **Code**: Displays the asset's actual source with line numbers and syntax highlighting, loaded through Vite's static `?raw` import.
+- **Guide**: Agent-focused development documentation for adding props, character rigs, weapons, and sounds.
 
-检视器与游戏共用同一套渲染管线、材质和模型工厂，修改 `src/` 后热更新即可看到效果。实现要点与踩过的坑记录在 `docs/INSPECTOR.md`。
+The inspector and game share the same rendering pipeline, materials, and model factories. Changes under `src/` appear immediately through hot reload. Implementation details and lessons learned are recorded in `docs/INSPECTOR.md`.
 
 
-## 构建和预览
+## Build and Preview
 
 ```sh
 npm run check
@@ -56,69 +56,69 @@ npm run build
 npm run preview
 ```
 
-构建结果在 `dist/`，预览地址是 <http://127.0.0.1:4173/>。可将 `dist/` 放到任意静态 HTTP 服务；应通过 HTTP 打开，以便脚本模块和浏览器输入正常工作。
+Build output is in `dist/`; the preview URL is <http://127.0.0.1:4173/>. `dist/` can be served by any static HTTP server. It should be opened over HTTP so ES modules and browser input work correctly.
 
-## GitHub Pages 部署
+## GitHub Pages Deployment
 
-仓库已启用 GitHub Pages，发布来源为 **GitHub Actions**。[部署工作流](https://github.com/realskyrin/fps3ademo-saltline/actions/workflows/pages.yml) 在推送到 `main` 时自动运行，也可通过 **Run workflow** 手动触发。工作流检查 Pages 配置，执行 `npm ci`、`npm run check` 和 `npm run build`，然后发布 `dist/`。
+The repository has GitHub Pages enabled with **GitHub Actions** as the publishing source. The [deployment workflow](https://github.com/realskyrin/fps3ademo-saltline/actions/workflows/pages.yml) runs automatically on pushes to `main` and can also be started manually through **Run workflow**. The workflow checks the Pages configuration, runs `npm ci`, `npm run check`, and `npm run build`, then publishes `dist/`.
 
-在其他仓库使用这套工作流时，需要先到 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，否则部署接口会返回 404。
+When using this workflow in another repository, first choose **GitHub Actions** under **Settings → Pages → Build and deployment → Source**, or the deployment endpoint will return 404.
 
-## 继续修改
+## Making Changes
 
-| 文件 | 内容 |
+| File | Purpose |
 | --- | --- |
-| `index.html` | 页面入口、画布、启动界面 |
-| `src/game.js` | 6 行启动入口，安装道具注册表和错误捕获后启动游戏 |
-| `src/app/` | 系统装配、主循环、启动界面、诊断和基准模式 |
-| `src/vendor/three-r180.js` | 独立保存的原版 Three.js r180，提供标准命名的导出 |
-| `src/core/` | 世界/画质配置、事件、随机数、数学、通用几何和降级实现 |
-| `src/render/` | 渲染器、天空、阴影、后处理、材质、纹理和着色器 |
-| `src/world/` | 碰撞、道具注册与建模、关卡、远景、地面和水面 |
-| `src/input/`、`src/player/`、`src/combat/` | 输入、玩家和战斗判定 |
-| `src/weapons/`、`src/enemies/` | 武器/敌人的模型、动画和行为 |
-| `src/audio/`、`src/effects/` | 声音合成、音库、混音、粒子和特效 |
-| `src/ui/`、`src/game/` | HUD、菜单、设置和任务流程 |
-| `src/ui.css` | 原版 HUD、菜单、移动端布局和动效 |
-| `src/fonts.css`、`public/fonts/` | 原版三组字体的本地副本 |
-| `vite.config.js` | 开发服务器、构建和 source map 配置 |
-| `archive/original.html` | 与原站发布清单逐字节校验一致的原始单文件 |
-| `archive/manifest.json` | 来源、发布版本、原始大小与 SHA-256 |
-| `docs/DEVELOPMENT.md` | 游戏代码定位和诊断入口 |
-| `docs/VALIDATION.md` | 本次恢复的验收结果 |
-| `docs/REFACTOR_VALIDATION.md` | 模块拆分的代码、场景、截图与操作回归记录 |
-| `licenses/` | Three.js 与字体的许可文本 |
+| `index.html` | Page entry, canvas, and startup UI |
+| `src/game.js` | Six-line startup entry that installs the prop registry and error capture before starting the game |
+| `src/app/` | System assembly, main loop, startup UI, diagnostics, and benchmark mode |
+| `src/vendor/three-r180.js` | Local copy of Three.js r180 with standard export names |
+| `src/core/` | World/quality configuration, events, random numbers, math, common geometry, and fallback implementations |
+| `src/render/` | Renderer, sky, shadows, post-processing, materials, textures, and shaders |
+| `src/world/` | Physics, prop registry and modeling, levels, backdrop, ground, and water |
+| `src/input/`、`src/player/`、`src/combat/` | Input, player, and combat hit detection |
+| `src/weapons/`、`src/enemies/` | Weapon/enemy models, animation, and behavior |
+| `src/audio/`、`src/effects/` | Sound synthesis, library, mixing, particles, and effects |
+| `src/ui/`、`src/game/` | HUD, menus, settings, and mission flow |
+| `src/ui.css` | Original HUD, menus, mobile layout, and animation |
+| `src/fonts.css`、`public/fonts/` | Local copies of the original three font families |
+| `vite.config.js` | Dev server, build, and source map configuration |
+| `archive/original.html` | Original single file, byte-verified against the original published manifest |
+| `archive/manifest.json` | Source, published version, original size, and SHA-256 |
+| `docs/DEVELOPMENT.md` | Code locations and diagnostic entry points |
+| `docs/VALIDATION.md` | Acceptance results for this restoration |
+| `docs/REFACTOR_VALIDATION.md` | Code, scene, screenshot, and interaction regression results from the module split |
+| `licenses/` | Three.js and font licenses |
 
-**源码边界：**公开链接只提供一个已打包的 `index.html`，没有发布前的多文件源码、原始变量名或 source map。本地在恢复完整产物后，将它重新组织为 66 个 ES 模块，并为引擎导入、主要工厂函数和上下文参数补充了可读名称。复杂算法内部仍有原版压缩过的局部变量名。模块边界是本地重建的，构建生成的 source map 对应当前本地文件。
+**Source boundary:** The public link provides only a bundled `index.html`; it does not publish the pre-bundle multi-file source, original variable names, or source map. Locally, the restored artifact was reorganized into 66 ES modules, with readable names added for engine imports, major factory functions, and context parameters. Complex algorithm internals still use the original compressed local variable names. Module boundaries are locally reconstructed; generated source maps correspond to the current local files.
 
-## 操作
+## Controls
 
-| 动作 | 按键 |
+| Action | Keys |
 | --- | --- |
-| 移动 / 视角 | WASD / 鼠标 |
-| 开火 / 瞄准 | 鼠标左键 / 右键 |
-| 换弹 / 近战 | R / F |
-| 跳跃 / 冲刺 | Space / Shift |
-| 蹲下 | C 或 Ctrl |
-| 切断中继 | 在中继附近按住 E |
-| 暂停 | Esc 或 P |
+| Move / look | WASD / mouse |
+| Fire / aim | Left mouse / right mouse |
+| Reload / melee | R / F |
+| Jump / sprint | Space / Shift |
+| Crouch | C or Ctrl |
+| Cut the relay | Hold E near a relay |
+| Pause | Esc or P |
 
-浏览器无法锁定鼠标时，原版也支持按住鼠标拖动视角，或方向键 / IJKL 转向、Enter 开火。触屏和手柄支持沿用原版，具体布局在 **CONTROLS** 中查看。
+When the browser cannot lock the mouse, the original also supports holding and dragging the mouse to look or using the arrow / IJKL keys to aim and Enter to fire. Touch and controller support are inherited from the original; layouts are available in **CONTROLS**.
 
-设置保存在当前浏览器的 `localStorage`（`saltline.settings.v1`）。本地地址与原站的浏览器存储相互独立。
+Settings are stored in the current browser's `localStorage` (`saltline.settings.v1`). Local-host and original-site browser storage are independent.
 
-## 原件校验
+## Source Verification
 
-恢复日期：2026-11-10；公开版本：`1794242702-61c7`。
+Restoration date: 2026-11-10; published version: `1794242702-61c7`.
 
 ```sh
 npm run verify:archive
 ```
 
-原件大小为 1,423,413 字节，SHA-256：
+Original size: 1,423,413 bytes. SHA-256:
 
 ```text
 f7081ef7b2fde5880e3c58184c720b2aa3b9115efe58ff71b48f6820d4f16f90
 ```
 
-原件保留原始 Google Fonts 链接；本地开发入口使用已下载的字体。Claude 的页面外壳与注入运行时未加入本地游戏。
+The original retains its Google Fonts links; the local development entry uses downloaded fonts. Claude's page shell and injected runtime were not added to the local game.
